@@ -8,7 +8,10 @@
 
 \vspace{0.3cm}
 \normalsize
-Senior Go backend developer with over seven years in software development. I design and develop backend services that handle large volumes of data with PostgreSQL, ClickHouse and Kafka, and roll out complex changes to legacy systems without downtime. I help make key architectural decisions and work with business stakeholders to find solutions that meet their needs and keep the system simple. I use AI agents on projects large and small and take responsibility for the code I write with them.
+Senior Go backend developer with over seven years in software development. I design and develop services that process large volumes of data and roll out complex changes to legacy systems without downtime.
+
+I help make key architectural decisions. I discuss requirements with business stakeholders and look for solutions that meet their needs without adding unnecessary complexity to the system. I use AI agents on projects of different sizes and take responsibility for the quality of the code I write with them.
+
 My interests include mathematics and computer science, and I have experience writing low-level code in C and assembly.
 \end{flushleft}
 \end{minipage}
@@ -26,11 +29,11 @@ My interests include mathematics and computer science, and I have experience wri
 
 \experience{Senior Backend Developer (Go)}{Ozon}{
 \textbf{Stack:} Go, PostgreSQL, ClickHouse, Kafka, Elasticsearch, gRPC, Kubernetes, GitLab CI, Claude Code
-}{August 2024 — Present (Senior since September 2026)}
+}{August 2024 — Present}
 
 \begin{itemize}
 \item Work on a high-volume recruiting CRM that tracks candidates from application to onboarding across 60+ warehouse, courier and support roles.
-\item \textbf{AI-assisted development.} Introduced AI agents to a team working on a legacy project with 270K logical lines of code. Organized the documentation agents use, wrote 10+ agent skills and set up a workflow that carries task context across sessions. Introduced multiple stages of validation and testing for generated code and trained colleagues to use the agents. After adoption, the team completed 1.7 times as many small projects per sprint.
+\item \textbf{AI-assisted development.} Introduced AI agents to a team working on a legacy project with 270K logical lines of code. Organized the documentation agents use, wrote 10+ agent skills and set up task context sharing across sessions. Introduced multiple stages of validation and testing for generated code and trained colleagues to use the agents. After adoption, the team completed 1.7 times as many small projects per sprint.
 \item \textbf{PostgreSQL performance.} Used production metrics to trace database slowdowns. Tuned autovacuum, dropped 24 unused indexes totaling 90 GB and moved expensive query logic from SQL to Go, comparing both implementations in shadow mode in production. Service p99 latency fell from 783 to 364 ms, database CPU usage dropped by 84\%, and commits stopped taking 3–5 seconds.
 \item \textbf{Event history migration.} Moved 700M events from PostgreSQL to ClickHouse without downtime or API changes. Implemented at-least-once delivery with deduplication, merged reads from both stores and automated reconciliation before deleting data from PostgreSQL. The system continues to operate if a ClickHouse replica fails. Together, the migration and index cleanup reduced the PostgreSQL database from 535 to 210 GB.
 \item \textbf{Slot booking.} Used AI agents to replace two incompatible booking implementations with one model for all six slot types, with invariants enforced by the database. Tested the model with 191 end-to-end scenarios and checked it against live data during rollout. Used runtime configuration to enable asynchronous shadow transactions first, then synchronous transactions, before switching reads. Removed the legacy code, reduced the size of the codebase and eliminated races and data inconsistencies that had persisted under the old architecture.
@@ -38,7 +41,7 @@ My interests include mathematics and computer science, and I have experience wri
 \item \textbf{Job configuration.} Moved the rules for 60+ job openings from a 7.5K-line configuration file to the database. Designed the schema and admin API and coordinated changes across six services. Shadow comparisons showed no discrepancies in production during rollout. Users can now create and edit job openings through the UI without code changes.
 \item \textbf{Async task library.} Built a shared PostgreSQL queue with retries, batch processing and parallel execution. The library removed duplicate worker code and is in regular use across the team.
 \item \textbf{Candidate workstation checks.} Built a Windows and macOS desktop app from scratch using Go and Wails, along with a WebSocket service for measuring internet speed with limits on load. Integrated the app into Ozon’s release pipeline and configured testing, code signing and notarization in CI/CD. Releases can be rolled back without rebuilding the app.
-\item \textbf{CRM development and operations.} Launched new job openings and integrations. Automated courier shift attendance tracking, replacing manual checks that took up to a week. Implemented bulk Elasticsearch reindexing, participated in the on-call rotation, investigated lost updates and cron job timeouts, and migrated services to PostgreSQL 17.
+\item \textbf{CRM development and operations.} Automated courier shift attendance tracking. Manual checks had taken up to a week. Launched new job openings and integrations. Implemented bulk Elasticsearch reindexing, participated in the on-call rotation, investigated lost updates and cron job timeouts, and migrated services to PostgreSQL 17.
 \end{itemize}
 
 \experience{Backend / Full‑stack Developer}{Funexpected LLC}{
@@ -125,6 +128,6 @@ My interests include mathematics and computer science, and I have experience wri
 
 \section{Languages}
 
-Russian — Native | English — B2 (Upper-Intermediate)
+Russian — Native | English — B2
 
 \end{document}
