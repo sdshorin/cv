@@ -1,0 +1,130 @@
+\documentclass{dodiresume}
+
+\begin{document}
+
+\begin{minipage}{0.7\textwidth}
+\begin{flushleft}
+\LARGE \textbf{\textcolor{namecolor}{Sergei Shorin}}
+
+\vspace{0.3cm}
+\normalsize
+Senior Go backend developer with over seven years in software development. I design and develop backend services that handle large volumes of data with PostgreSQL, ClickHouse and Kafka, and roll out complex changes to legacy systems without downtime. I help make key architectural decisions and work with business stakeholders to find solutions that meet their needs and keep the system simple. I use AI agents on projects large and small and take responsibility for the code I write with them.
+My interests include mathematics and computer science, and I have experience writing low-level code in C and assembly.
+\end{flushleft}
+\end{minipage}
+\begin{minipage}{0.28\textwidth}
+\begin{flushright}
+\faEnvelope\ \href{mailto:sdshorin@gmail.com}{sdshorin@gmail.com} \\
+\faPaperPlane\ Telegram @shorins \\
+\faGithub\ \href{https://github.com/sdshorin}{github.com/sdshorin}
+\end{flushright}
+\end{minipage}
+
+\vspace{0.1cm}
+
+\section{Work Experience}
+
+\experience{Senior Backend Developer (Go)}{Ozon}{
+\textbf{Stack:} Go, PostgreSQL, ClickHouse, Kafka, Elasticsearch, gRPC, Kubernetes, GitLab CI, Claude Code
+}{August 2024 — Present (Senior since September 2026)}
+
+\begin{itemize}
+\item Work on a high-volume recruiting CRM that tracks candidates from application to onboarding across 60+ warehouse, courier and support roles.
+\item \textbf{AI-assisted development.} Introduced AI agents to a team working on a legacy project with 270K logical lines of code. Organized the documentation agents use, wrote 10+ agent skills and set up a workflow that carries task context across sessions. Introduced multiple stages of validation and testing for generated code and trained colleagues to use the agents. After adoption, the team completed 1.7 times as many small projects per sprint.
+\item \textbf{PostgreSQL performance.} Used production metrics to trace database slowdowns. Tuned autovacuum, dropped 24 unused indexes totaling 90 GB and moved expensive query logic from SQL to Go, comparing both implementations in shadow mode in production. Service p99 latency fell from 783 to 364 ms, database CPU usage dropped by 84\%, and commits stopped taking 3–5 seconds.
+\item \textbf{Event history migration.} Moved 700M events from PostgreSQL to ClickHouse without downtime or API changes. Implemented at-least-once delivery with deduplication, merged reads from both stores and automated reconciliation before deleting data from PostgreSQL. The system continues to operate if a ClickHouse replica fails. Together, the migration and index cleanup reduced the PostgreSQL database from 535 to 210 GB.
+\item \textbf{Slot booking.} Used AI agents to replace two incompatible booking implementations with one model for all six slot types, with invariants enforced by the database. Tested the model with 191 end-to-end scenarios and checked it against live data during rollout. Used runtime configuration to enable asynchronous shadow transactions first, then synchronous transactions, before switching reads. Removed the legacy code, reduced the size of the codebase and eliminated races and data inconsistencies that had persisted under the old architecture.
+\item \textbf{Email history.} Built the service from scratch with a Kafka consumer, an enrichment worker, sharded PostgreSQL and a gRPC API. Processing is idempotent and handles both duplicate and out-of-order events.
+\item \textbf{Job configuration.} Moved the rules for 60+ job openings from a 7.5K-line configuration file to the database. Designed the schema and admin API and coordinated changes across six services. Shadow comparisons showed no discrepancies in production during rollout. Users can now create and edit job openings through the UI without code changes.
+\item \textbf{Async task library.} Built a shared PostgreSQL queue with retries, batch processing and parallel execution. The library removed duplicate worker code and is in regular use across the team.
+\item \textbf{Candidate workstation checks.} Built a Windows and macOS desktop app from scratch using Go and Wails, along with a WebSocket service for measuring internet speed with limits on load. Integrated the app into Ozon’s release pipeline and configured testing, code signing and notarization in CI/CD. Releases can be rolled back without rebuilding the app.
+\item \textbf{CRM development and operations.} Launched new job openings and integrations. Automated courier shift attendance tracking, replacing manual checks that took up to a week. Implemented bulk Elasticsearch reindexing, participated in the on-call rotation, investigated lost updates and cron job timeouts, and migrated services to PostgreSQL 17.
+\end{itemize}
+
+\experience{Backend / Full‑stack Developer}{Funexpected LLC}{
+\textbf{Stack:} Python, MongoDB, AWS, Docker, GitHub Actions, C++, C, Objective‑C, GDScript, Godot Engine
+}{March 2019 — August 2024 (5.5 years) \href{https://apps.apple.com/app/id1473965253}{iOS}, \href{https://funexpectedapps.com}{site}}
+
+\begin{itemize}
+\item Developed the AWS backend, infrastructure and client for an educational app for children aged 3–8, available on the App Store and Google Play.
+\item \textbf{Accounts and saved games.} Built family accounts for multiple children and school accounts organized by class. Implemented game saves that merge progress from simultaneous play sessions.
+\item \textbf{Gameplay statistics.} Built a service to collect and process gameplay data, reports for parents and a separate website where teachers can view class statistics.
+\item \textbf{On-demand content.} The app downloads only the courses and languages a user needs.
+\item \textbf{Infrastructure.} Made build exports 76 times faster by optimizing file system operations. Automated App Store uploads and built an A/B testing system.
+\item \textbf{Handwriting recognition.} Achieved 98\% accuracy with a CRNN. Added the missing layers to the lightweight libonnx library so the feature increased the app size by just 3 MB.
+\item \textbf{Game development.} Developed 15 mini-games and a unified learning course. Implemented procedural level generation at a target difficulty for 10 of the games. Worked on animations and shaders for the app, which won \textit{The Webby Award} for visual design.
+\end{itemize}
+
+\section{Education}
+
+\education{École 42 — RNCP7 (M2) — Information Systems and Network Architecture}{}{November 2026}
+
+\vspace{0.3cm}
+
+\education{Bachelor of Applied Mathematics and Information Science}{HSE University, Moscow}{September 2021 — June 2025. Thesis: using AI agents to develop large software systems (case study: Generia, Go microservices)}
+
+\vspace{0.3cm}
+
+\education{Ozon Route 256 (Go, Middle level)}{}{June — July 2024}
+
+\vspace{0.3cm}
+
+\education{École 42 (School 21)}{}{February 2019 — August 2023}
+
+\vspace{0.3cm}
+
+\education{Yandex Backend Development School (C++)}{}{June — July 2023 — userver, microservices, testing, databases, DevOps, monitoring}
+
+\section{Tech Stack}
+
+\begin{itemize}
+\item \textbf{Languages:} Go, C++, C, Python
+\item \textbf{Backend:} Kafka, gRPC, microservices
+\item \textbf{Databases:} PostgreSQL, ClickHouse, Elasticsearch, MongoDB
+\item \textbf{DevOps:} AWS, Kubernetes, Docker, CI/CD (GitLab CI, GitHub Actions)
+\item \textbf{Tools:} Git, Linux, Claude Code (AI agents)
+\item \textbf{Engine:} Godot Engine (GDScript)
+\end{itemize}
+
+\section{Projects (selection)}
+
+\subsection{Backend / Highload}
+
+\begin{itemize}
+\item \project{Generia}{HSE graduation project: "Instagram for virtual worlds", Go + Microservices + LLM + Stable Diffusion. \href{https://github.com/sdshorin/generia}{code}}
+\item \project{HTTP WebServer}{C++ HTTP/1.1 server with CGI, handles 3k rps. \href{https://github.com/sdshorin/webserv}{code}}
+\end{itemize}
+
+\subsection{Data Science / DL}
+
+\begin{itemize}
+\item \project{number\_CRNN}{PyTorch. Recognition of handwritten numbers and signs. CRNN architecture. \href{https://github.com/sdshorin/number_CRNN}{code}}
+\item \project{en‑ru‑translation}{Transformer + PyTorch, WandB, Hydra + FastAPI translation demo service. \href{https://github.com/sdshorin/en-ru-translation-service}{code}}
+\end{itemize}
+
+\subsection{Low‑Level}
+
+\begin{itemize}
+\item \project{ssl‑md5}{Implementation of MD5, SHA-2, DES, Base64; OOP in C. \href{https://github.com/sdshorin/ft_ssl_md5}{code}}
+\item \project{Snake‑RISC‑V}{Game on RISC-V ASM, memory-mapped I/O, graphics. \href{https://github.com/sdshorin/snake-sssembly-RISCV}{code}}
+\item \project{libonnx‑fork}{ONNX engine in C; added recurrent layer, dynamic quantization. \href{https://github.com/sdshorin/libonnx}{code}}
+\end{itemize}
+
+\subsection{GameDev / Graphics}
+
+\begin{itemize}
+\item \project{Game Engine}{C++ engine with CPU renderer and animations. \href{https://github.com/sdshorin/graphic_engine}{code}}
+\end{itemize}
+
+\subsection{Additional Mini-Projects}
+
+\begin{itemize}
+\item \project{con‑run}{P2P cryptocurrency node (Go, Gossip/PEX). \href{https://github.com/sdshorin/con_concoin/blob/main/rdx/con/con-run/README.md}{code}}
+\item + More pet projects on \href{https://github.com/sdshorin}{GitHub}
+\end{itemize}
+
+\section{Languages}
+
+Russian — Native | English — B2 (Upper-Intermediate)
+
+\end{document}
